@@ -200,6 +200,27 @@ class pieceData {
 
     // boards
     static boards = [
+
+        { 
+            name: "klotski", // 1 second
+            boardSize: [4, 5],
+            piecePos: [
+                {pos: [1, 3], id: 3, color: "yellow", shapeData: pieceData.shapes.sq2, size: [2, 2], bitmap: "big"},
+                {pos: [0, 0], id: 0, color: "green", shapeData: pieceData.shapes.sq1, size: [1, 1], bitmap: "little"},
+                {pos: [3, 0], id: 0, color: "green", shapeData: pieceData.shapes.sq1, size: [1, 1], bitmap: "little"},
+                {pos: [0, 3], id: 1, color: "blue", shapeData: pieceData.shapes.r1x2, size: [1, 2], bitmap: "vert1"},
+                {pos: [1, 1], id: 0, color: "green", shapeData: pieceData.shapes.sq1, size: [1, 1], bitmap: "little"},
+                {pos: [2, 1], id: 0, color: "green", shapeData: pieceData.shapes.sq1, size: [1, 1], bitmap: "little"},
+                {pos: [3, 3], id: 1, color: "blue", shapeData: pieceData.shapes.r1x2, size: [1, 2], bitmap: "vert2"},
+                {pos: [1, 2], id: 2, color: "darkred", shapeData: pieceData.shapes.r2x1, size: [2, 1], bitmap: "horz"},
+                {pos: [0, 1], id: 1, color: "blue", shapeData: pieceData.shapes.r1x2, size: [1, 2], bitmap: "vert3"},
+                {pos: [3, 1], id: 1, color: "blue", shapeData: pieceData.shapes.r1x2, size: [1, 2], bitmap: "vert4"},
+            ],
+            goalPos: [
+                {pos: [1, 0], id: 3, color: "yellow", shapeData: pieceData.shapes.sq2, size: [2, 2], bitmap: "big"},
+            ],
+        },
+
         { 
             name: "practice",
             boardSize: [8, 5],
@@ -317,27 +338,6 @@ class pieceData {
                 {pos: [3, 1], id: 0, color: "darkred", shapeData: pieceData.shapes.sq2},
             ],
         },
-
-        { 
-            name: "klotski", // 1 second
-            boardSize: [4, 5],
-            piecePos: [
-                {pos: [1, 0], id: 3, color: "yellow", shapeData: pieceData.shapes.sq2},
-                {pos: [0, 4], id: 0, color: "green", shapeData: pieceData.shapes.sq1},
-                {pos: [3, 4], id: 0, color: "green", shapeData: pieceData.shapes.sq1},
-                {pos: [0, 2], id: 1, color: "blue", shapeData: pieceData.shapes.r1x2},
-                {pos: [1, 3], id: 0, color: "green", shapeData: pieceData.shapes.sq1},
-                {pos: [2, 3], id: 0, color: "green", shapeData: pieceData.shapes.sq1},
-                {pos: [3, 2], id: 1, color: "blue", shapeData: pieceData.shapes.r1x2},
-                {pos: [1, 2], id: 2, color: "darkred", shapeData: pieceData.shapes.r2x1},
-                {pos: [0, 0], id: 1, color: "blue", shapeData: pieceData.shapes.r1x2},
-                {pos: [3, 0], id: 1, color: "blue", shapeData: pieceData.shapes.r1x2},
-            ],
-            goalPos: [
-                {pos: [1, 3], id: 3, color: "yellow", shapeData: pieceData.shapes.sq2},
-            ],
-        },
-
         {
             name: "tight", // tight 'L' shapes, about 7 seconds
             boardSize: [10, 6],

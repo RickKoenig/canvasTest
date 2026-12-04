@@ -128,7 +128,7 @@ class MainApp {
 		vec2.add(orb, orb, this.cursorPos);
 		this.drawPrim.drawCircle(orb, .05, "green"); // center
 
-				const lineWid = .02;
+		const lineWid = .02;
     	this.drawPrim.drawRectangleO([0, 0], [1, 1], lineWid);
     	this.drawPrim.drawRectangleO([2, 1], [1, 1], lineWid);
     	this.drawPrim.drawRectangleO([1.5, 1], [.5, .5], lineWid);

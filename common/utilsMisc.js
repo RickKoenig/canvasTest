@@ -43,6 +43,11 @@ function floatToCSSPercent(f) {
 	return str;
 }
 
+function addAlphaToAnyColor(color, opacity) {
+  const percentage = Math.round(Math.min(Math.max(opacity, 0), 1) * 100);
+  return `color-mix(in srgb, ${color} ${percentage}%, transparent)`;
+}
+
 // make an object name value pairs based on url like:
 // engw/engw3dtest/index.html?startstate=qcomp&startcircuit=teleport2random&startmode=expo
 function doURLParams() {

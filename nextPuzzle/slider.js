@@ -28,15 +28,18 @@ class MainApp {
 
 		// load a bitmap image
 		const list = [
-			["frogBlue", '../fourier/frogBlue.svg'],
-			["frogGreen", '../fourier/frogGreen.svg'],
-			["frog", '../fourier/frog.svg'],
-			["svgBlue", '../fourier/8thNoteBlue.svg'],
-			["svgGreen", '../fourier/8thNoteGreen.svg'],
-			["svg", '../fourier/8thNote.svg'],
-			["bm", '../../engw/common/sptpics/wonMedal.png'],
+			["vert1", 'vert1.jpg'],
+			["vert2", 'vert2.jpg'],
+			["vert3", 'vert3.jpg'],
+			["vert4", 'vert4.jpg'],
+			["horz", 'horz.jpg'],
+			["little", 'little.jpg'],
+			["big", 'big.jpg'],
+			["wonMedal", '../../engw/common/sptpics/wonMedal.png'],
+
 		];
-		DrawPrimitives.loadImages(this, list);
+		this.bitmaps = {};
+		DrawPrimitives.loadImages(this.bitmaps, list);
 
 		// USER before UI built
 
@@ -309,7 +312,7 @@ class MainApp {
 		const scale = .125 + this.winCount * .008;
 		const offset = -.5;
 		if (this.winCount > 0) {
-			this.drawPrim.drawImageCenter(this.bm
+			this.drawPrim.drawImageCenter(this.bitmaps.wonMedal
 				, [this.boardX / 2 + offset, this.boardY / 2 + offset]
 				, [scale, scale]);
 		}

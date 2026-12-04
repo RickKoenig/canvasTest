@@ -125,6 +125,21 @@ class Piece {
 			user.drawPrim.drawText(posOff, [.15, .15]
 				, idx, "white", "black");*/
 		}
+
+		// draw bitmaps
+		if (pos[3]) {
+			const shift = [.5, .5];
+			const sqSize = [this.maxPoint[0] + 1, this.maxPoint[1] + 1];
+			const reduce =.95;
+			const size = vec2.clone(sqSize);
+			vec2.scale(size, size, reduce);
+			const newPos = vec2.create();
+			vec2.sub(newPos, pos, shift);
+			vec2.add(newPos, newPos, [(1 - reduce) * .5 * sqSize[0], (1 -reduce) * .5 * sqSize[1]]);
+			user.drawPrim.drawImage(user.bitmaps[pos[3]], newPos, size);
+			const newColor = addAlphaToAnyColor(this.color, .175);
+			user.drawPrim.drawRectangle(newPos, size, newColor);
+		}
 	}
 }
 
@@ -149,7 +164,7 @@ class PieceContainer {
 		for (const pd of pieceData.piecePos) {
 			const p = new Piece(pd);
 			this.container.push(p);
-			this.posContainer.push([pd.pos[0], pd.pos[1], pd.id]); // x, y, ID
+			this.posContainer.push([pd.pos[0], pd.pos[1], pd.id, pd.bitmap]); // x, y, ID, bitmap
 		}
 		this.posMasterContainer = PieceContainer.clonePosPieces(this.posContainer);
 
@@ -167,6 +182,7 @@ class PieceContainer {
 			const p = new Piece(go);
 			p.pos = go.pos;
 			p.pos[2] = go.id;
+			p.pos[3] = go.bitmap;
 			p.id = go.id;
 			this.goalContainer.push(p);
 		}
@@ -419,7 +435,7 @@ class PieceContainer {
 		for (let i = 0; i < this.posContainer.length; ++i) {
 			const pos = this.posContainer[i];
 			const origPos = this.posMasterContainer[i];
-			vec2.copy(pos, origPos); // don't need to copy id, so vec2
+			pos.splice(0, pos.length, ...origPos);		
 		}
 	}
 

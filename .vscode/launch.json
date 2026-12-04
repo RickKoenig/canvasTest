@@ -13,14 +13,21 @@
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Launch Chrome against localhost, next puzzle basic",
+            "name": "Launch Chrome against localhost, basic with bitmaps",
+            "url": "http://localhost:88/plotter2d/basic2d/indexMobile2D.html",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome against localhost, SLIDER basic, 1 x 1",
             "url": "http://localhost:88/plotter2d/nextPuzzle/basic.html",
             "webRoot": "${workspaceFolder}"
         },
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Launch Chrome against localhost, SLIDER",
+            "name": "Launch Chrome against localhost, SLIDER, production",
             "url": "http://localhost:88/plotter2d/nextPuzzle/slider.html?panelWidthRatio=.2",
             "webRoot": "${workspaceFolder}"
         },
