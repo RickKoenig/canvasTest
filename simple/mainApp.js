@@ -83,11 +83,93 @@ function testBlackHoleNumbers() {
 	}
 // end simultaneous equations 
 
+function testMagicBag3x() {
+	function padPrint(i) {
+		return i.toString().padStart(4);
+	}
+	function checkfit(i) {
+		if (fun[i] >= 0) {
+			if (i + 2 > maxCoins) { // not enough room for a fit
+				return;
+			}
+			if (fun[i + 1] >= 0) {
+				return;
+			}
+
+			let end = false;
+			let j;
+			for (j = i + 1; j <= maxCoins; ++j) {
+				if (fun[j] >= 0) {
+					end = true;
+					break;
+				}
+			}
+			if (end) {
+				//console.log("checkfit possible = " + i + " " + j);
+				if (fun[i] - i == fun[j] - j) {
+					//console.log("good tight fit!!");
+					for (let k = i + 1; k <= j - 1; ++k) {
+						fun[k] = fun[i] + k - i;
+						changed = true;
+					}
+				}
+			}
+		}
+	}
+	console.log("test magic bag 3x");
+	const maxCoins = 2000;
+	const fun = Array(maxCoins + 1).fill(-1); // not set yet
+
+	// run through all number of coins and apply rules to figure out function
+	let changed = true;
+	while(changed) {
+		changed = false;
+		for (let i = 0; i <= maxCoins; ++i) {
+			const out = 3 * i;
+			if(fun[i] >= 0) {
+				// rule 3: if fun defined, make new entry from intermediate result to output
+				const imm = fun[i];
+				if (imm > maxCoins || imm < 0) {
+					//console.log("out of range, i =  " + i + " imm = " + imm);
+					continue; // out of range
+				}
+				if (fun[imm] >= 0) {
+					continue; // already have a function
+				}
+				//console.log("check " + imm + " " + out);
+				fun[imm] = out;
+				changed = true;
+				continue;
+				}
+			// rule 1: if in == out, set fun to in
+			if (i == out) {
+				fun[i] = i;
+				changed = true;
+				continue;
+			}
+			// rule 2: if in + 2 == out, set fun to in + 1
+			if (i + 2 == out) {
+				fun[i] = i + 1;
+				changed = true;
+				continue;
+			}
+			// rule 4: check a range of values to see if it excatly fits
+		}
+		for (let i = 0; i <= maxCoins; ++i) {
+			checkfit(i);
+		}
+	}
+	for (let i = 0; i <= maxCoins; ++i) {
+		console.log("coins = " + padPrint(i) + "  " + padPrint(fun[i]) + "  " + padPrint(3 * i));
+	}
+}
+
 function javaScriptTests() {
 	// test out features of javascript here
 	console.log("START javascript tests!");
 	//testBlackHoleNumbers();
-	testSimultaneousEquations();
+	//testSimultaneousEquations();
+	testMagicBag3x();
 	//castleCraftMerge();
 	/*
 	inheritanceTests();
