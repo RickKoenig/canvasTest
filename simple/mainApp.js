@@ -92,7 +92,7 @@ function testMagicBag3x() {
 			if (i + 2 > maxCoins) { // not enough room for a fit
 				return;
 			}
-			if (fun[i + 1] >= 0) {
+			if (fun[i + 1] >= 0) { // needs an undefined fun
 				return;
 			}
 
@@ -108,8 +108,10 @@ function testMagicBag3x() {
 				//console.log("checkfit possible = " + i + " " + j);
 				if (fun[i] - i == fun[j] - j) {
 					//console.log("good tight fit!!");
+					const meth = i.toString() + " " + j.toString();
 					for (let k = i + 1; k <= j - 1; ++k) {
 						fun[k] = fun[i] + k - i;
+						method[k] = meth;
 						changed = true;
 					}
 				}
@@ -117,8 +119,9 @@ function testMagicBag3x() {
 		}
 	}
 	console.log("test magic bag 3x");
-	const maxCoins = 2000;
+	const maxCoins = 100;
 	const fun = Array(maxCoins + 1).fill(-1); // not set yet
+	const method = Array(maxCoins + 1).fill("."); // not set yet
 
 	// run through all number of coins and apply rules to figure out function
 	let changed = true;
@@ -138,18 +141,21 @@ function testMagicBag3x() {
 				}
 				//console.log("check " + imm + " " + out);
 				fun[imm] = out;
+				method[imm] = "fun";
 				changed = true;
 				continue;
 				}
 			// rule 1: if in == out, set fun to in
 			if (i == out) {
 				fun[i] = i;
+				method[i] = "000";
 				changed = true;
 				continue;
 			}
 			// rule 2: if in + 2 == out, set fun to in + 1
 			if (i + 2 == out) {
 				fun[i] = i + 1;
+				method[i] = "123";
 				changed = true;
 				continue;
 			}
@@ -160,7 +166,14 @@ function testMagicBag3x() {
 		}
 	}
 	for (let i = 0; i <= maxCoins; ++i) {
-		console.log("coins = " + padPrint(i) + "  " + padPrint(fun[i]) + "  " + padPrint(3 * i));
+		let rat;
+		if (fun[i] > 0) {
+			rat = (fun[i] / i).toFixed(3).padStart(5);
+		} else {
+			rat = "-----";
+		}
+		console.log("coins = " + padPrint(i) + "  " + padPrint(fun[i]) + "  " + padPrint(3 * i)
+			+ ", rat = " + rat + ", method = " + method[i]);
 	}
 }
 
